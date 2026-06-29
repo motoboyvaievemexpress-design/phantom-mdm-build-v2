@@ -1,0 +1,36 @@
+name: Windows Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Init profiles
+      run: python init_profiles.py
+        
+    - name: Build with PyInstaller
+      run: |
+        pyinstaller --onefile --windowed --name "PHANTOM_MDM_TOOL_PRO" --add-data "profiles;profiles" main.py
+        
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: PHANTOM_MDM_TOOL_PRO_EXE
+        path: dist/PHANTOM_MDM_TOOL_PRO.exe

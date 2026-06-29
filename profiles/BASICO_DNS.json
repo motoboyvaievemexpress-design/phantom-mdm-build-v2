@@ -1,0 +1,8 @@
+{
+    "profile_name": "BASICO_DNS",
+    "dns": "dns.adguard.com",
+    "block_factory_reset": false,
+    "update_policy": "automatic",
+    "blocked_apps": [],
+    "created_by": "system"
+}

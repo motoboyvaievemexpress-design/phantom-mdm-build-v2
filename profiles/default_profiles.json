@@ -1,0 +1,18 @@
+[
+    {
+        "profile_name": "BASICO_DNS",
+        "dns": "dns.adguard.com",
+        "block_factory_reset": false,
+        "update_policy": "automatic",
+        "blocked_apps": [],
+        "created_by": "system"
+    },
+    {
+        "profile_name": "EMPRESARIAL_RESTRITO",
+        "dns": "1dot1dot1dot1.cloudflare-dns.com",
+        "block_factory_reset": true,
+        "update_policy": "postpone",
+        "blocked_apps": ["com.android.chrome", "com.facebook.katana", "com.instagram.android"],
+        "created_by": "system"
+    }
+]
